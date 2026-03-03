@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.3.11520.95 d18.3
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SARRIA_IT202WM_lesson4ACT", "SARRIA_IT202WM_lesson4ACT.csproj", "{16FC4496-9D99-4801-AFB3-4AE56D91BEA8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{16FC4496-9D99-4801-AFB3-4AE56D91BEA8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{16FC4496-9D99-4801-AFB3-4AE56D91BEA8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{16FC4496-9D99-4801-AFB3-4AE56D91BEA8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{16FC4496-9D99-4801-AFB3-4AE56D91BEA8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {BAAAC510-5E3A-470C-93E6-0D17BE91E6C6}
+	EndGlobalSection
+EndGlobal
