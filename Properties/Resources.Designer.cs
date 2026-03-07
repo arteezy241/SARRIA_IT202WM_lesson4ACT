@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace MONDRAGON_IT202WM_lesson4ACT.Properties {
+namespace SARRIA_IT202WM_lesson4ACT.Properties {
     using System;
     
     
@@ -39,7 +39,7 @@ namespace MONDRAGON_IT202WM_lesson4ACT.Properties {
         internal static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("MONDRAGON_IT202WM_lesson4ACT.Properties.Resources", typeof(Resources).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("SARRIA_IT202WM_lesson4ACT.Properties.Resources", typeof(Resources).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;

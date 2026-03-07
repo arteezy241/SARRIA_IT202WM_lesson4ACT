@@ -18,6 +18,27 @@ namespace SARRIA_IT202WM_lesson4ACT
             InitializeComponent();
         }
 
+        private bool TryGetDouble(TextBox tb, string fieldName, out double value)
+        {
+            if (double.TryParse(tb.Text, out value))
+            {
+                return true;
+            }
+
+            // If the user left the field empty, treat it as zero
+            if (string.IsNullOrWhiteSpace(tb.Text))
+            {
+                value = 0.0;
+                return true;
+            }
+
+            MessageBox.Show($"Please enter a valid number for {fieldName} (use digits and optional decimal point).",
+                            "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            tb.Focus();
+            value = 0;
+            return false;
+        }
+
         private void button7_Click(object sender, EventArgs e)
         {
             Application.Exit();
@@ -26,48 +47,47 @@ namespace SARRIA_IT202WM_lesson4ACT
 
         private void btnCalculate_Click(object sender, EventArgs e)
         {
-            try
-            {
-                double basicRate = Convert.ToDouble(txtRatePerHour.Text);
-                double basicHours = Convert.ToDouble(txtNumHours.Text);
-                double totalBasic = basicRate * basicHours;
-                txtBasicIncome.Text = totalBasic.ToString("N2");
+            // Validate and parse all numeric inputs individually so we can provide specific feedback
+            double basicRate, basicHours;
+            if (!TryGetDouble(txtRatePerHour, "Rate Per Hour", out basicRate)) return;
+            if (!TryGetDouble(txtNumHours, "Number of Hours", out basicHours)) return;
 
-                double honRate = Convert.ToDouble(txtHonRate.Text);
-                double honHours = Convert.ToDouble(txtHonHours.Text);
-                double totalHon = honRate * honHours;
-                txtHonTotal.Text = totalHon.ToString("N2");
+            double totalBasic = basicRate * basicHours;
+            txtBasicIncome.Text = totalBasic.ToString("N2");
 
-                double otherRate = Convert.ToDouble(txtOtherRate.Text);
-                double otherHours = Convert.ToDouble(txtOtherHours.Text);
-                double totalOther = otherRate * otherHours;
-                txtOtherTotal.Text = totalOther.ToString("N2");
+            double honRate, honHours;
+            if (!TryGetDouble(txtHonRate, "Honorarium Rate", out honRate)) return;
+            if (!TryGetDouble(txtHonHours, "Honorarium Hours", out honHours)) return;
+            double totalHon = honRate * honHours;
+            txtHonTotal.Text = totalHon.ToString("N2");
 
-                double grossIncome = totalBasic + totalHon + totalOther;
-                txtGrossIncome.Text = grossIncome.ToString("N2");
+            double otherRate, otherHours;
+            if (!TryGetDouble(txtOtherRate, "Other Rate", out otherRate)) return;
+            if (!TryGetDouble(txtOtherHours, "Other Hours", out otherHours)) return;
+            double totalOther = otherRate * otherHours;
+            txtOtherTotal.Text = totalOther.ToString("N2");
 
-                double sss = Convert.ToDouble(txtSSSDed.Text);
-                double philHealth = Convert.ToDouble(txtPhilHealthDed.Text);
-                double pagIbig = Convert.ToDouble(txtPagIbigDed.Text);
-                double tax = Convert.ToDouble(txtTaxDed.Text);
+            double grossIncome = totalBasic + totalHon + totalOther;
+            txtGrossIncome.Text = grossIncome.ToString("N2");
 
-                double sssLoan = Convert.ToDouble(txtSSSLon.Text);
-                double pagIbigLoan = Convert.ToDouble(txtPagIbigLon.Text);
-                double facDep = Convert.ToDouble(txtFacultyDep.Text);
-                double facLon = Convert.ToDouble(txtFacultyLon.Text);
-                double salLoan = Convert.ToDouble(txtSalaryLon.Text);
+            double sss, philHealth, pagIbig, tax;
+            if (!TryGetDouble(txtSSSDed, "SSS Deduction", out sss)) return;
+            if (!TryGetDouble(txtPhilHealthDed, "PhilHealth Deduction", out philHealth)) return;
+            if (!TryGetDouble(txtPagIbigDed, "Pag-IBIG Deduction", out pagIbig)) return;
+            if (!TryGetDouble(txtTaxDed, "Tax Deduction", out tax)) return;
 
-                double totalDeductions = sss + philHealth + pagIbig + tax + sssLoan + pagIbigLoan + facDep + facLon + salLoan;
-                txtTotalDeductions.Text = totalDeductions.ToString("N2");
+            double sssLoan, pagIbigLoan, facDep, facLon, salLoan;
+            if (!TryGetDouble(txtSSSLon, "SSS Loan", out sssLoan)) return;
+            if (!TryGetDouble(txtPagIbigLon, "Pag-IBIG Loan", out pagIbigLoan)) return;
+            if (!TryGetDouble(txtFacultyDep, "Faculty Dep", out facDep)) return;
+            if (!TryGetDouble(txtFacultyLon, "Faculty Loan", out facLon)) return;
+            if (!TryGetDouble(txtSalaryLon, "Salary Loan", out salLoan)) return;
 
-                double netIncome = grossIncome - totalDeductions;
-                txtNetIncome.Text = netIncome.ToString("N2");
-            }
-            catch 
-            {
-                MessageBox.Show("Please enter valid numbers in all fields or put 0",
-                                "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
+            double totalDeductions = sss + philHealth + pagIbig + tax + sssLoan + pagIbigLoan + facDep + facLon + salLoan;
+            txtTotalDeductions.Text = totalDeductions.ToString("N2");
+
+            double netIncome = grossIncome - totalDeductions;
+            txtNetIncome.Text = netIncome.ToString("N2");
         }
 
         private void btnNew_Click(object sender, EventArgs e)
@@ -145,7 +165,9 @@ namespace SARRIA_IT202WM_lesson4ACT
             e.Graphics.DrawString("NET INCOME: Php " + txtNetIncome.Text, headerFont, Brushes.DarkGreen, x, y);
         }
 
-   
-        
+        private void txtRatePerHour_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
