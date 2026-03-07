@@ -1,6 +1,6 @@
 ﻿namespace SARRIA_IT202WM_lesson4ACT
 {
-    partial class Form1
+    public partial class Form1
     {
         /// <summary>
         /// Required designer variable.
